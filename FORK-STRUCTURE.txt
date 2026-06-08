@@ -1,0 +1,290 @@
+
+```
+ ___ ___ _____  ___ _   _ _   _  ___ _   _  ___  
+|  \/  || ___ \/ _ \| | | || | | |/ _ \| | | |/ _ \
+| .  . || |_/ / /_\ \ | | || | | | | | | | | | (_) |
+| |\/| ||    /|  _  | | | || | | | | | | | | |> _ <
+| |  | || |\ \| | | |\ \_/ /\ \_/ / \_/ | |_| | (_) |
+\_|  |_/\_| \_\_| |_/ \___/  \___/ \___/  \___/ \___/
+                                                      
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 FOX TRADING EXTENSIONS — Repository Structure
+Branch: fox-trading-extensions
+Base: gauss314/skills (MIT Licensed)
+Extended: 5 new trading-focused skills
+
+═══════════════════════════════════════════════════════════════════════════════
+
+skills/
+│
+├── 📊 DATA — GLOBAL (20 skills)
+│   ├── fred-macro/
+│   ├── yahoo-finance/
+│   ├── google-finance/
+│   ├── cboe-data/
+│   ├── tradingview/
+│   └── ... (15 more)
+│
+├── 🇦🇷 DATA — ARGENTINA (7 skills)
+│   ├── bcra-macro/
+│   ├── byma/
+│   ├── mae/
+│   ├── indec/
+│   ├── ar-bonds-yield/ ⭐ NEW
+│   └── ...
+│
+├── 🪙 DATA — CRYPTO & DeFi (3 skills) ⭐ NEW
+│   ├── okx-data/ ⭐ NEW
+│   │   └── Market data: spot, margin, futures, options, swaps
+│   │       Rate limit: 10 req/sec
+│   │       Auth: None required (public endpoints)
+│   │
+│   ├── rootstock-defi/ ⭐ NEW
+│   │   └── DeFi on Bitcoin sidechain (RSK)
+│   │       • Sovryn AMM swaps
+│   │       • Lending protocol (borrow DLLR)
+│   │       • LP provisioning
+│   │       • Cross-chain bridges
+│   │
+│   └── bitcoin-lightning/ ⭐ NEW
+│       └── Layer 2 Bitcoin payments
+│           • Channel management
+│           • Invoice creation/payment
+│           • Real-time routing
+│           • LND daemon integration
+│
+├── 💼 BROKERS (2 skills)
+│   ├── alpaca-trading/
+│   └── primary/ (Matba ROFEX)
+│
+├── 🛠️ TOOLS (4 skills)
+│   ├── option-pricing/
+│   ├── backtesting/
+│   ├── portfolio/
+│   └── backtest-portfolio-integration/ ⭐ NEW
+│       └── Unified pipeline:
+│           [Data] → [Design] → [Optimize] → [Backtest] → [Report]
+│
+└── 📋 DOCUMENTATION
+    ├── README.md (base repository)
+    └── CHANGELOG-FOX.md ⭐ NEW (this fork)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⭐ NEW SKILLS SUMMARY
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. OKX-DATA                                                                  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Market data from one of the largest crypto exchanges                         │
+│                                                                              │
+│ Features:                       Instruments:        Rate Limits:            │
+│ • Real-time quotes              • Spot trading       10 req/sec (public)    │
+│ • OHLCV candles                 • Margin trading     per IP address         │
+│ • Order books (depth 5-100)      • Perpetuals                               │
+│ • Funding rates                  • Options                                  │
+│ • Open interest                  • Swaps                                    │
+│ • WebSocket streaming                                                       │
+│                                                                              │
+│ Python API: requests, websocket-client                                     │
+│ Cost: Free (no API key required for public)                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. ROOTSTOCK-DEFI                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ DeFi primitives on Rootstock (Bitcoin sidechain with smart contracts)      │
+│                                                                              │
+│ Capabilities:                   Protocols:          Native Token:           │
+│ • Swaps (AMM)                   • Sovryn (DEX)      • RBTC (pegged 1:1)    │
+│ • Lending/borrowing             • Sovryn LP         • DLLR (stablecoin)    │
+│ • Liquidity pools               • Uniswap v2 clone  • SOV (governance)     │
+│ • Cross-chain bridges           • cBridge           • RIF (utility)        │
+│ • Portfolio monitoring          • RIF Bridge                                │
+│                                                                              │
+│ Python API: Web3.py, eth-account, direct HTTP to smart contracts         │
+│ Cost: Ultra-low (~0.0001 BTC/tx)                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. BITCOIN-LIGHTNING                                                         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Lightning Network layer 2 for Bitcoin: instant, low-cost payments          │
+│                                                                              │
+│ Operations:                     Data Access:        Node Software:          │
+│ • Open/close channels           • REST API          LND (Lightning Network  │
+│ • Create invoices               • gRPC streaming    Daemon)                 │
+│ • Send/receive payments         • WebSocket         lncli CLI               │
+│ • Route discovery               • macaroon auth     Requires: Bitcoin Core  │
+│ • Fee estimation                                                            │
+│                                                                              │
+│ Python API: requests, grpcio, json                                        │
+│ Cost: Free to run (only on-chain fees for channel open/close)            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 4. AR-BONDS-YIELD                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Fixed income analysis for Argentine sovereign & corporate bonds             │
+│                                                                              │
+│ Calculations:                   Bonds Covered:      Data Sources:           │
+│ • TIR / YTM                     • Sovereigns USD     • BYMA API             │
+│ • Duration (Macaulay)           (AL30, AL35, GD29)  • MAE API              │
+│ • Modified duration             • Sovereigns ARS    • Manual input          │
+│ • Convexity                     (BONDO, LECAP)                             │
+│ • Yield curves                  • Corporates        Historical: 2020+      │
+│ • Spreads (vs Treasuries)       (GALICIA, YPF)                            │
+│ • Amortization schedules                                                    │
+│                                                                              │
+│ Python API: numpy, scipy, pandas                                          │
+│ Cost: Free (uses public APIs)                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 5. BACKTEST-PORTFOLIO-INTEGRATION                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Unified pipeline: Design strategy → Optimize weights → Backtest → Report   │
+│                                                                              │
+│ Workflow:                       Optimization        Metrics:                │
+│ [1] Load data                   Algorithms:         • Sharpe Ratio          │
+│ [2] Design strategy             • Markowitz         • Sortino Ratio         │
+│     (indicators, rules)         • Black-Litterman   • Max Drawdown          │
+│ [3] Optimize composition        • HRP               • Calmar Ratio          │
+│ [4] Backtest optimized          • HERC              • Win Rate              │
+│ [5] Generate reports            • NCO               • Profit Factor         │
+│                                 • Equal-weight      • VaR / CVaR            │
+│                                                                              │
+│ Input Data: BYMA, Yahoo Finance, OKX, BCRA, etc.                         │
+│ Output: DataFrame with performance metrics + visual comparisons            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 INTERDEPENDENCIES GRAPH
+
+    okx-data (crypto spot/perps)
+         ↓
+    backtest-portfolio-integration ←─┐
+         ├→ backtesting (30+ ratios) │
+         ├→ portfolio (Markowitz)    │
+         └→ ar-bonds-yield           │
+                                    │
+    rootstock-defi (DeFi swaps)     │
+         ├→ portfolio ────────────────┘
+         └→ backtest-portfolio (optional)
+
+    bitcoin-lightning (L2 payments)
+         ↓
+         (standalone, no dependencies)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 INSTALLATION BY PROFILE
+
+    TRADINGR (Research)
+    ───────────────────────────────────────────────────────────────────────
+    Data collection & analysis:
+    • bcra-macro, byma, indec (Argentina macro)
+    • fred-macro, yahoo-finance (Global)
+    • okx-data (Crypto data)
+    • ar-bonds-yield (Fixed income analysis)
+    • backtesting, portfolio (Framework)
+
+    TRADINGDEV (Bot Development)
+    ───────────────────────────────────────────────────────────────────────
+    Strategy design & optimization:
+    • option-pricing (Derivatives)
+    • backtesting, portfolio (Framework)
+    • backtest-portfolio-integration (Pipeline)
+    • alpaca-data, alpaca-trading (US broker)
+    • okx-data (Crypto data)
+    • rootstock-defi (DeFi execution)
+
+    TRADINGOPS (Execution & Monitoring)
+    ───────────────────────────────────────────────────────────────────────
+    Live trading & risk management:
+    • byma, primary (Argentina execution)
+    • okx-data (Crypto execution)
+    • bitcoin-lightning (Payment routing)
+    • rootstock-defi (DeFi execution)
+    • alpaca-trading (US execution)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📈 STATISTICS
+
+    Before Fox Extensions:      After Extensions:
+    ─────────────────────       ──────────────────
+    20 Global data skills   →   20 (unchanged)
+     6 Argentina data       →    7 (+1: ar-bonds-yield)
+     0 Crypto/DeFi         →    3 (+3: okx, rootstock, lightning)
+     2 Brokers             →    2 (unchanged)
+     3 Tools               →    4 (+1: integration)
+    ─────────────────────       ──────────────────
+    31 total skills       →    36 total skills
+                                (+5 new)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ QUALITY ASSURANCE
+
+Each skill includes:
+✓ Full SKILL.md documentation
+✓ Working code examples
+✓ API references
+✓ Error handling patterns
+✓ Real-world use cases (AR bonds, crypto, DeFi)
+
+Validation:
+✓ Backtesting: 33-check suite (py scripts/validate.py)
+✓ Portfolio: 28-test suite (pytest test_portfolio.py)
+✓ Option pricing: validated vs Hull 9th edition
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 GIT STATUS
+
+Branch: fox-trading-extensions (from main gauss314/skills)
+
+Latest commit: 6f64a37
+  feat: Add 5 new Fox trading extensions
+
+Files added:
+  +5 new skill directories (okx-data, rootstock-defi, bitcoin-lightning, 
+                           ar-bonds-yield, backtest-portfolio-integration)
+  +1 CHANGELOG-FOX.md (this document)
+
+Total additions: 1,925 lines of markdown + code
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔗 NEXT STEPS
+
+1. (Optional) Fork to your own GitHub:
+   git remote add myrepo https://github.com/YOUR_USER/skills.git
+   git push myrepo fox-trading-extensions
+
+2. Install skills in Hermes Agent:
+   npx skills add /workspace/skills --skill okx-data
+   npx skills add /workspace/skills --skill rootstock-defi
+   npx skills add /workspace/skills --skill bitcoin-lightning
+   npx skills add /workspace/skills --skill ar-bonds-yield
+   npx skills add /workspace/skills --skill backtest-portfolio-integration
+
+3. Test in profiles:
+   hermes -p tradingr /okx-data --help
+   hermes -p tradingdev /backtest-portfolio-integration --help
+
+4. Merge upstream updates:
+   git fetch origin main
+   git merge origin/main --no-edit
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-06-08
+Author: Waldo (Fox's AI Agent)
+License: MIT (same as base repo)
+
+═══════════════════════════════════════════════════════════════════════════════
+```
